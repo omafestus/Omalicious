@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omalicious Cakes & Cafe</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: 'pink',
+                            100: 'pink',
+                            500: 'pink',
+                            600: 'purple',
+                            900: 'pink',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e023bd; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1957ad; 
+        }
+
+        /* Utility to hide sections */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="router('home')">
+                    <div class="w-8 h-8 bg-gradient-to-tr from-brand-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold mr-2">
+                        O
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Omalicious Cakes & Cafe</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" onclick="router('home')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Home</a>
+                    <a href="#" onclick="router('services')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Services</a>
+                    <a href="#" onclick="router('contact')" class="text-slate-600 hover:text-brand-600 font-medium transition-colors">Contact</a>
+                    <button onclick="router('booking')" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg shadow-brand-500/30">
+                        Book Now
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full">
+            <div class="px-4 pt-2 pb-4 space-y-1 shadow-lg">
+                <a href="#" onclick="router('home'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Home</a>
+                <a href="#" onclick="router('services'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Services</a>
+                <a href="#" onclick="router('contact'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600">Contact</a>
+                <a href="#" onclick="router('booking'); toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-brand-600 bg-brand-50">Book Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="pt-16 min-h-screen">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page-section active fade-in">
+            <!-- Hero Section -->
+            <div class="relative bg-white overflow-hidden">
+                <div class="max-w-7xl mx-auto">
+                    <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32 pt-20 px-4 sm:px-6 lg:px-8">
+                        <main class="mt-10 mx-auto max-w-7xl sm:mt-12 md:mt-16 lg:mt-20 xl:mt-28">
+                            <div class="sm:text-center lg:text-left">
+                                <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
+                                    <span class="block xl:inline">It doesn't take much to make your day</span>
+                                    <span class="block text-brand-600 xl:inline">Book a cake!</span>
+                                </h1>
+                                <p class="mt-3 text-base text-slate-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                                    You may not actually be in a bad mood. Sometimes, what you need to liven your day is something sweet that melts in your mouth. 
+                                    Hmm! It feels just right...
+                                </p>
+                                <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                                    <div class="rounded-md shadow">
+                                        <button onclick="router('booking')" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-brand-600 hover:bg-brand-700 md:py-4 md:text-lg transition-all">
+                                            Get Started
+                                        </button>
+                                    </div>
+                                    <div class="mt-3 sm:mt-0 sm:ml-3">
+                                        <button onclick="router('services')" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-brand-700 bg-brand-100 hover:bg-brand-200 md:py-4 md:text-lg transition-all">
+                                            View Services
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+                <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+                    <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="cake4.png" alt="Meeting room">
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="py-16 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center">
+                        <h2 class="text-base text-brand-600 font-semibold tracking-wide uppercase">Why Order from us?</h2>
+                        <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                            It's not just the taste. It's a satisfactory memory.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 grid gap-8 grid-cols-1 md:grid-cols-3">
+                        <!-- Feature 1 -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-slate-900">Real-time Availability</h3>
+                            <p class="mt-2 text-slate-500">See exactly when our products are available. No back-and-forth calls.</p>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-bell text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-slate-900">Instant Reminders</h3>
+                            <p class="mt-2 text-slate-500">Get automated email and SMS notifications so you never miss a booking.</p>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-shield-alt text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-slate-900">Secure Booking</h3>
+                            <p class="mt-2 text-slate-500">Your orders are safe with us. We use enterprise-grade encryption for all bookings.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section id="services" class="page-section fade-in">
+            <div class="bg-slate-900 py-16 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-extrabold">Available Cakes</h2>
+                    <p class="mt-4 text-xl text-slate-300">Choose from a range of cakes tailored to your taste buds.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+                        <img src="cake5.png" class="h-48 w-full object-cover" alt="Consultation">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold uppercase">Mild-Flavorful</span>
+                                <span class="text-slate-900 font-bold">2000</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Lemon Cake</h3>
+                            <p class="text-slate-600 mb-4">Not so swwet if you are looking for a mild tasty Cake.</p>
+                            <button onclick="router('booking', 'Consultation')" class="w-full bg-slate-100 text-slate-900 font-medium py-2 rounded hover:bg-slate-200 transition-colors">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+                        <img src="cake6.png" class="h-48 w-full object-cover" alt="Home Design">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold uppercase">Colorful-Sweet</span>
+                                <span class="text-slate-900 font-bold">1500</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Red-Velvet cake</h3>
+                            <p class="text-slate-600 mb-4">Very tasty and sweet if you don't mind the redness.</p>
+                            <button onclick="router('booking', 'Interior')" class="w-full bg-slate-100 text-slate-900 font-medium py-2 rounded hover:bg-slate-200 transition-colors">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+                        <img src="cake7.png" class="h-48 w-full object-cover" alt="Wellness">
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold uppercase">Bitter-Sweet</span>
+                                <span class="text-slate-900 font-bold">1700</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Marble Cake</h3>
+                            <p class="text-slate-600 mb-4">Has a touch of cocoa.</p>
+                            <button onclick="router('booking', 'Therapy')" class="w-full bg-slate-100 text-slate-900 font-medium py-2 rounded hover:bg-slate-200 transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING PAGE -->
+        <section id="booking" class="page-section fade-in">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-900">Secure Your Cake</h2>
+                    <p class="mt-4 text-lg text-slate-500">Fill out the form below to confirm your booking.</p>
+                </div>
+
+                <div class="bg-white shadow-2xl rounded-2xl overflow-hidden">
+                    <div class="bg-brand-600 px-6 py-4">
+                        <h3 class="text-white font-medium text-lg"><i class="far fa-calendar-check mr-2"></i> Order Details</h3>
+                    </div>
+                    
+                    <form id="bookingForm" onsubmit="handleBooking(event)" class="p-8 space-y-6">
+                        <!-- Service Selection -->
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-slate-700 mb-1">Service Type</label>
+                            <select id="service" name="service" required class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 border bg-white">
+                                <option value="" disabled selected>Select your preference...</option>
+                                <option value="Consultation">Regular cake(1500)</option>
+                                <option value="Interior">Lemon cake(2000)</option>
+                                <option value="Therapy">Red-Velvet (1500)</option>
+                                <option value="General">Marble (1700)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Date -->
+                            <div>
+                                <label for="date" class="block text-sm font-medium text-slate-700 mb-1">Preferred Date</label>
+                                <input type="date" id="date" name="date" required class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2 px-3 border">
+                            </div>
+                            <!-- Time -->
+                            <div>
+                                <label for="time" class="block text-sm font-medium text-slate-700 mb-1">Preferred Time</label>
+                                <select id="time" name="time" required class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2.5 px-3 border bg-white">
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="13:00">01:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-6">
+                            <h4 class="text-sm font-medium text-slate-900 mb-4 uppercase tracking-wider">Personal Information</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Oma Festus" required class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2 px-3 border">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="0903-4883-922" required class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2 px-3 border">
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="omaliciousempire@gmail.com" required class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2 px-3 border">
+                            </div>
+                            <div class="mt-6">
+                                <label for="notes" class="block text-sm font-medium text-slate-700 mb-1">Special Requests (Optional)</label>
+                                <textarea id="notes" name="notes" rows="3" class="w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 py-2 px-3 border"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-slate-900 text-white font-bold py-3 px-4 rounded-md hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-all transform active:scale-95">
+                            Confirm your Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contact" class="page-section fade-in">
+            <div class="bg-brand-50 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-extrabold text-slate-900">Get in Touch with us</h2>
+                        <p class="mt-4 text-lg text-slate-500">Have questions? We're here to answer your questions.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <!-- Contact Info -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <div class="space-y-8">
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white">
+                                            <i class="fas fa-map-marker-alt text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-lg leading-6 font-medium text-slate-900">Our Location</h3>
+                                        <p class="mt-2 text-base text-slate-500">
+                                            No. 6 Ecwa Staff, Jos.<br>
+                                            Plateau State. Nigeria
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white">
+                                            <i class="fas fa-phone text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-lg leading-6 font-medium text-slate-900">Phone</h3>
+                                        <p class="mt-2 text-base text-slate-500">
+                                            +234 (090) 348-83922
+                                        </p>
+                                        <p class="text-sm text-slate-400">Mon-Fri 9am to 6pm</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-500 text-white">
+                                            <i class="fas fa-envelope text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-lg leading-6 font-medium text-slate-900">Email</h3>
+                                        <p class="mt-2 text-base text-slate-500">
+                                            omaliciousempire@gmail.com
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simple Contact Form -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                            <form onsubmit="event.preventDefault(); showToast('Message sent successfully!');">
+                                <div class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700">Name</label>
+                                        <input type="text" required class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 border px-3 py-2">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700">Email Address</Address></label>
+                                        <input type="email" required class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 border px-3 py-2">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700">Message</label>
+                                        <textarea rows="4" required class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 border px-3 py-2"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500">
+                                        Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                         <div class="w-8 h-8 bg-gradient-to-tr from-brand-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold mr-2">O</div>
+                         <span class="font-bold text-xl">Omalicious Cakes & Cafe</span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-xs">
+                        Esctatic Uniqueness in every taste. Baked to perfection!
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Outlets</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" onclick="router('home')" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" onclick="router('services')" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" onclick="router('booking')" class="hover:text-white transition-colors">Book Now</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                &copy; @Omalicious Cakes & Cafe. Esctatic Uniqueness in every taste.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal (Confirmation) -->
+    <div id="modal" class="fixed inset-0 z-[60] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900 bg-opacity-75 transition-opacity backdrop-blur-sm"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg p-6">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 mb-4">
+                        <i class="fas fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-5">
+                        <h3 class="text-lg font-medium leading-6 text-slate-900" id="modal-title">Booking Confirmed!</h3>
+                        <div class="mt-2">
+                            <p class="text-sm text-slate-500" id="modal-message">
+                                Your order has been secured successfully. We've sent a confirmation email to your inbox.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-5 sm:mt-6">
+                        <button type="button" onclick="closeModal()" class="inline-flex w-full justify-center rounded-md border border-transparent bg-brand-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 sm:text-sm">
+                            Go back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        // PAYMENT PROCEDURE PAGE// 
+        <div>
+           <br> Payment Details. 
+           <br> Write your personal <details class="oma">Input your payment details</details>
+        <a href="oma2">required<input type="button" value="required"></a>
+        <a href="oma2">required <input type="button" value="required">Payment Details</a>
+        <a href="oma2">required <input type="button" value="required">Personal Information</a>
+        <button type="button" onclick="closeModal()" class="inline-flex w-full justify-center rounded-md border">Submit</button>
+
+        </div>
+    </div>
+
+    <!-- Javascript Logic -->
+    <script>
+        // --- Navigation Logic ---
+        function router(pageId, preselectService = null) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+                // Reset animation logic slightly to ensure fade works on re-entry
+                section.classList.remove('fade-in');
+                void section.offsetWidth; // Trigger reflow
+            });
+
+            // Show specific section
+            const activeSection = document.getElementById(pageId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+                activeSection.classList.add('fade-in');
+                window.scrollTo(0, 0);
+            }
+
+            // Handle preselection if coming from "Book Now" on a specific service
+            if (pageId === 'booking' && preselectService) {
+                const select = document.getElementById('service');
+                // Try to match values
+                for(let i=0; i<select.options.length; i++) {
+                    if(select.options[i].value === preselectService) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // --- Booking Form Logic ---
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Simulate loading
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            // Get form data for display (in a real app, you'd send this to a backend)
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            const date = formData.get('date');
+            const time = formData.get('time');
+            const service = formData.get('service');
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerText = originalText;
+                
+                // Reset form
+                event.target.reset();
+                
+                // Show Success Modal
+                const modalMsg = document.getElementById('modal-message');
+                modalMsg.innerHTML = `Thank you, <strong>${name}</strong>. Your <strong>${service}</strong> appointment is confirmed for <strong>${date}</strong> at <strong>${time}</strong>.`;
+                
+                document.getElementById('modal').classList.remove('hidden');
+            }, 1500);
+        }
+
+        // --- Modal Logic ---
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            router('home');
+        }
+        
+        // --- Toast Logic (for Contact Form) ---
+        function showToast(message) {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-4 right-4 bg-slate-800 text-white px-6 py-3 rounded shadow-lg transform transition-all duration-300 translate-y-full opacity-0 z-50";
+            toast.innerText = message;
+            document.body.appendChild(toast);
+
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-full', 'opacity-0');
+            });
+
+            // Animate out
+            setTimeout(() => {
+                toast.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Initialization ---
+        // Set default date in booking form to tomorrow
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('date');
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.valueAsDate = tomorrow;
+        });
+
+    </script>
+</body>
+</html>
